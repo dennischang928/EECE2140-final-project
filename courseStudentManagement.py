@@ -1,3 +1,5 @@
+from registration import clean_id, register_course, drop_course
+
 # List of classes and their information
 courses = [
     {
@@ -106,7 +108,7 @@ def display_available_courses(courses):
 
 # Select the student
 def select_student(students):
-    input_id = input("Enter student ID: ")
+    input_id = clean_id(input("Enter student ID: "))
 
     for student in students:
         if student["id"] == input_id:
@@ -187,6 +189,8 @@ def main():
         print("1. Display available courses")
         print("2. Select student")
         print("3. Search and filter courses")
+        print("4. Register for a course")
+        print("5. Drop a course")
         print("Q. Quit")
         choice = input("Choose an option: ").lower()
 
@@ -198,6 +202,10 @@ def main():
                 current_student = selected
         elif choice == "3":
             search_courses(courses)
+        elif choice == "4":
+            register_course(current_student, courses)
+        elif choice == "5":
+            drop_course(current_student, courses)
         elif choice == "q":
             print("Goodbye.")
             break

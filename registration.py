@@ -1,6 +1,4 @@
-# part 2 - registration rules (tasks 4-7)
-# works off alyssa's course/student dicts as is, nothing changed in her data
-
+# part 2 registration rules (tasks 4-7)
 MAX_CREDITS = 13
 
 
@@ -25,7 +23,7 @@ def total_credits(student, courses):
 
 
 # "1:00" -> minutes since midnight
-# ponytail: data has no am/pm so 1-7 is treated as pm (1:00 = 13:00). breaks if a class ever starts before 8am
+# data has no am/pm so 1-7 is treated as pm (1:00 = 13:00). breaks if a class ever starts before 8am
 def to_minutes(time):
     hour, minute = time.split(":")
     hour = int(hour)
@@ -34,7 +32,7 @@ def to_minutes(time):
     return hour * 60 + int(minute)
 
 
-# task 6 - true if two meeting strings overlap on any shared day
+# return true if two meeting strings overlap on any shared day
 # meeting looks like "Mon/Wed 9:00-10:15"
 def has_conflict(meeting_a, meeting_b):
     days_a, times_a = meeting_a.split()
@@ -47,7 +45,7 @@ def has_conflict(meeting_a, meeting_b):
     return bool(same_day) and start_a < end_b and start_b < end_a
 
 
-# task 4 + 5
+
 def register_course(student, courses):
     if student is None:
         print("Select a student first (option 2).")
